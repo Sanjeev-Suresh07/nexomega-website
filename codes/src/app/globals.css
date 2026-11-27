@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+/* Nexomega brand tokens (estimated from brand assets; confirm in brand kit) */
+@theme {
+  --color-forest: #0b3b2a; /* primary: deep forest green */
+  --color-deep: #06261b; /* primary, darker shade */
+  --color-mint: #eaf7ee; /* secondary: mint-white text and surfaces */
+  --color-coral: #ff6b4a; /* accent: calls to action only */
+  --color-lime: #8dc63f; /* logo support colour */
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scrolling later */
+}
+
+body {
+  background: var(--color-deep);
+  color: var(--color-mint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
