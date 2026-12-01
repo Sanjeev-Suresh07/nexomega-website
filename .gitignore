@@ -1,2 +1,21 @@
-# Brand assets (kept local, not pushed)
+# Rules for the whole repository.
+# Next.js build output and packages are listed in codes/.gitignore.
+
+# Brand assets from the company (kept on this computer only)
 Assests/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and local tool settings
+.vscode/
+.idea/
+.claude/
+
+# Logs, temporary files and secrets
+*.log
+*.tmp
+.env*
+!.env.example

@@ -1,24 +1,60 @@
 @import "tailwindcss";
 
-/* Nexomega brand tokens (estimated from brand assets; confirm in brand kit) */
+/*
+ * Nexomega brand tokens.
+ * Greens, lime and mint are sampled from the designer's palette swatches.
+ * Coral is the new accent for calls to action.
+ * Mirror any colour change in src/lib/brand.ts.
+ */
 @theme {
-  --color-forest: #0b3b2a; /* primary: deep forest green */
-  --color-deep: #06261b; /* primary, darker shade */
-  --color-mint: #eaf7ee; /* secondary: mint-white text and surfaces */
+  /* Colours */
+  --color-deep: #062d1b; /* darkest green: page background */
+  --color-forest: #004f39; /* primary brand green */
+  --color-leaf: #116b35; /* supporting green */
+  --color-teal: #017359; /* gradient highlight */
+  --color-lime: #8ec63f; /* logo people and small highlights */
+  --color-mint: #ebf6f0; /* text on dark, light surfaces */
   --color-coral: #ff6b4a; /* accent: calls to action only */
-  --color-lime: #8dc63f; /* logo support colour */
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Type scale (fluid: grows with screen width) */
+  --text-display: clamp(2.75rem, 7vw, 5.5rem);
+  --text-display--line-height: 1.08;
+  --text-title: clamp(2rem, 4.5vw, 3.25rem);
+  --text-title--line-height: 1.15;
+  --text-heading: 1.375rem;
+  --text-heading--line-height: 1.35;
+  --text-lead: clamp(1.0625rem, 1.6vw, 1.25rem);
+  --text-lead--line-height: 1.65;
+  --text-eyebrow: 1.125rem;
+  --text-eyebrow--line-height: 1.4;
+
+  /* Spacing and shape */
+  --spacing-section: clamp(4rem, 10vw, 8rem);
+  --radius-card: 1.25rem;
 }
 
-html {
-  scroll-behavior: auto; /* Lenis handles smooth scrolling later */
+/* Fonts come from next/font (see src/app/layout.tsx) */
+@theme inline {
+  --font-sans: var(--font-alexandria);
+  --font-condensed: var(--font-barlow-condensed);
+}
+
+/* Soft green gradient used on the brand stationery */
+@utility bg-brand-gradient {
+  background-image:
+    radial-gradient(ellipse at 100% 0%, rgb(1 115 89 / 0.55), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, rgb(0 79 57 / 0.9), transparent 60%),
+    linear-gradient(135deg, var(--color-deep), var(--color-forest) 55%, var(--color-deep));
 }
 
 body {
   background: var(--color-deep);
   color: var(--color-mint);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
