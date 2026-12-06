@@ -1,30 +1,9 @@
 import type { SpaceIconName } from "@/components/brand/artwork";
+import type { Detail } from "@/components/sections/DetailsList";
+import type { CameraView, Hotspot } from "@/lib/scene";
 
 // Co-work page content. Facts come from the company presentation and the
 // co-work zone signage. Prices and internet speed are not known yet.
-
-export type Vec3 = [number, number, number];
-
-/** Where the 3D camera sits: it circles `target` at this angle and distance. */
-export type CameraView = {
-  target: Vec3;
-  /** left/right angle in radians; positive looks from the right */
-  azimuth: number;
-  /** height angle in radians; larger looks down more */
-  elevation: number;
-  distance: number;
-};
-
-export type HotspotId = "desk" | "internet" | "power";
-
-export type Hotspot = {
-  id: HotspotId;
-  title: string;
-  text: string;
-  /** point in the 3D scene where the numbered marker sits */
-  marker: Vec3;
-  view: CameraView;
-};
 
 export const overview: CameraView = {
   target: [0, 1.15, -0.65],
@@ -79,4 +58,12 @@ export const etiquette = [
   "Use headphones during calls",
   "Respect your roommates' work schedules",
   "Switch off desk lights and chargers after use",
+];
+
+// Fill in `value` when the company confirms each item.
+export const deskDetails: Detail[] = [
+  { label: "Desk price" },
+  { label: "Booking periods" },
+  { label: "Who can book" },
+  { label: "Internet speed" },
 ];

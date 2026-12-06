@@ -1,9 +1,11 @@
 import DeskExplorer from "@/components/cowork/DeskExplorer";
 import DeskRequestForm from "@/components/cowork/DeskRequestForm";
-import SpaceIcon from "@/components/brand/SpaceIcon";
+import DetailsList from "@/components/sections/DetailsList";
+import FeatureCards from "@/components/sections/FeatureCards";
 import PageHero from "@/components/sections/PageHero";
+import Steps from "@/components/sections/Steps";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { etiquette, reasons } from "@/data/cowork";
+import { deskDetails, etiquette, reasons } from "@/data/cowork";
 
 export const metadata = {
   title: "Co-work",
@@ -20,6 +22,13 @@ export default function CoWorkPage() {
         title="Work where you live."
         lead="Dedicated, high-speed co-work desks built directly into the living space."
         action={{ label: "Book a co-work desk", href: "#request" }}
+        image={{
+          src: "/images/cowork/shared-workspace.jpg",
+          alt: "People working at a long shared desk beside a lounge with sofas and plants",
+          // phones crop the sides, so keep the desk side in view
+          position: "object-[18%_center] md:object-center",
+          note: "Concept image",
+        }}
       />
 
       <section className="mx-auto max-w-6xl px-4 py-section">
@@ -27,34 +36,13 @@ export default function CoWorkPage() {
         <DeskExplorer />
       </section>
 
-      <section className="border-y border-mint/10 bg-forest/30">
-        <div className="mx-auto max-w-6xl px-4 py-section">
-          <SectionHeading eyebrow="Why work here" title="Built for productive days" />
-          <ul className="mt-10 grid gap-4 md:grid-cols-3">
-            {reasons.map((reason) => (
-              <li key={reason.title} className="rounded-card border border-mint/10 bg-forest/50 p-6">
-                <SpaceIcon name={reason.icon} />
-                <h3 className="mt-5 text-heading font-semibold">{reason.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-mint/75">{reason.summary}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <FeatureCards eyebrow="Why work here" title="Built for productive days" items={reasons} />
 
-      <section className="mx-auto max-w-6xl px-4 py-section">
-        <SectionHeading eyebrow="Work etiquette" title="Community. Productivity. Comfort." />
-        <ol className="mt-10 grid gap-4 md:grid-cols-3">
-          {etiquette.map((rule, i) => (
-            <li key={rule} className="flex items-center gap-4 rounded-card border border-mint/10 p-5">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-lime font-semibold text-lime">
-                {i + 1}
-              </span>
-              {rule}
-            </li>
-          ))}
-        </ol>
-      </section>
+      <DetailsList eyebrow="Good to know" title="Desk details" details={deskDetails} />
+
+      <div className="border-t border-mint/10">
+        <Steps eyebrow="Work etiquette" title="Community. Productivity. Comfort." items={etiquette} />
+      </div>
 
       <section id="request" className="mx-auto max-w-3xl scroll-mt-24 px-4 pb-section">
         <SectionHeading eyebrow="Get started" title="Request a desk" />

@@ -64,12 +64,29 @@ scale, buttons and icons.
 ## Co-work page and 3D desk
 
 - Page: `codes/src/app/co-work/page.tsx`
+- Heading photo: `codes/public/images/cowork/shared-workspace.jpg` (concept image)
 - Desk model and camera: `codes/src/components/3d/Desk.tsx`, `DeskScene.tsx`
 - Highlight points, camera angles and text: `codes/src/data/cowork.ts`
 - The desk request form is **front end only** and sends nothing yet.
 
 3D motion is switched off for visitors whose device asks for reduced motion
 (on Windows: Settings > Accessibility > Visual effects > Animation effects).
+
+## Co-live page and 3D floor plan
+
+- Page: `codes/src/app/co-live/page.tsx`
+- Floor plan model: `codes/src/components/3d/FloorPlan.tsx` (a sample layout,
+  not a real unit)
+- Room views and text: `codes/src/data/colive.ts`
+- Controls shared with the desk view: `codes/src/components/explorer/`
+
+## Placeholders to fill in
+
+Add a `value` to each entry once the company confirms it. Until then the page
+shows "To be confirmed".
+
+- `stayDetails` in `codes/src/data/colive.ts`
+- `deskDetails` in `codes/src/data/cowork.ts`
 
 ## Wireframes
 
@@ -102,3 +119,16 @@ Open http://localhost:3000.
 ## Tech stack
 
 Next.js, TypeScript, Tailwind CSS, React Three Fiber (Three.js), GSAP, Lenis.
+
+## Package notes
+
+Read this before updating packages. Run `npm audit` regularly.
+
+- `three` and `@types/three` are held at **0.182**. Newer versions print a
+  deprecation warning because React Three Fiber 9.8.2 still uses an old timer.
+  Revisit when React Three Fiber is updated.
+- `eslint` stays on **9**. npm marks it as no longer supported, but some plugins
+  used by `eslint-config-next` do not support version 10 yet.
+- `typescript` stays on **5**. Newer major versions are not tested here.
+- `react` must stay below 19.4 (required by React Three Fiber 9.8.2).
+- `gsap` and `lenis` are installed for the animation phase and not used yet.
