@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Button from "@/components/ui/Button";
 import Eyebrow from "@/components/ui/Eyebrow";
+import { withBase } from "@/lib/paths";
 
 type PageHeroProps = {
   eyebrow: string;
@@ -25,7 +26,7 @@ export default function PageHero({ eyebrow, title, lead, action, image }: PageHe
       {image && (
         <>
           <Image
-            src={image.src}
+            src={withBase(image.src)}
             alt={image.alt}
             fill
             sizes="100vw"

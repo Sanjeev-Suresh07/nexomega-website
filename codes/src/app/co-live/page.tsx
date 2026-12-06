@@ -7,6 +7,7 @@ import PageHero from "@/components/sections/PageHero";
 import Steps from "@/components/sections/Steps";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { amenities, livingPoints, stayDetails, staySteps } from "@/data/colive";
+import { withBase } from "@/lib/paths";
 
 export const metadata = {
   title: "Co-live",
@@ -39,7 +40,7 @@ export default function CoLivePage() {
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-section md:grid-cols-2">
         <figure>
           <Image
-            src="/images/spaces/concept-room-balcony.jpg"
+            src={withBase("/images/spaces/concept-room-balcony.jpg")}
             alt="A furnished shared bedroom with desks, next to a balcony lounge overlooking Dubai"
             width={1408}
             height={768}

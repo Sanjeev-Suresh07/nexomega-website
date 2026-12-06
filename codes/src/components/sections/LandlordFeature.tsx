@@ -2,13 +2,14 @@ import Image from "next/image";
 import Button from "@/components/ui/Button";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { landlordBenefits } from "@/data/company";
+import { withBase } from "@/lib/paths";
 
 export default function LandlordFeature() {
   return (
     <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-section md:grid-cols-2">
       <figure>
         <Image
-          src="/images/spaces/concept-room-balcony.jpg"
+          src={withBase("/images/spaces/concept-room-balcony.jpg")}
           alt="A furnished shared room with work desks beside a balcony overlooking Dubai"
           width={1408}
           height={768}

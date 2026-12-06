@@ -109,12 +109,35 @@ Open http://localhost:3000.
 
 ## Scripts
 
-| Command         | What it does                       |
-| --------------- | ---------------------------------- |
-| `npm run dev`   | Local development server           |
-| `npm run build` | Production build (run before deploy) |
-| `npm run start` | Serve the production build         |
-| `npm run lint`  | Check code style                   |
+| Command               | What it does                                  |
+| --------------------- | --------------------------------------------- |
+| `npm run dev`         | Local development server                      |
+| `npm run build`       | Production build (run before deploy)          |
+| `npm run build:pages` | Plain-file build for GitHub Pages (see below) |
+| `npm run start`       | Serve the production build                    |
+| `npm run lint`        | Check code style                              |
+
+## Live demo (GitHub Pages)
+
+The workflow in `.github/workflows/pages.yml` builds the site and publishes it
+on every push to `main`. Address: `https://<github user>.github.io/<repository>/`.
+
+One-time setup on GitHub: **Settings > Pages > Build and deployment > Source:
+GitHub Actions**. Progress shows in the **Actions** tab.
+
+How it differs from `npm run dev`:
+
+- The workflow sets `STATIC_EXPORT=true` and `NEXT_PUBLIC_BASE_PATH=/<repository>`.
+  `codes/next.config.ts` then writes plain files into `codes/out` and turns off
+  features that need a server (image resizing, `cacheComponents`).
+- Every `src` given to `next/image` must go through `withBase()` from
+  `codes/src/lib/paths.ts`, or the image breaks on GitHub Pages.
+- `codes/scripts/add-prefetch-aliases.mjs` copies the page-data files to the
+  names the browser asks for. Without it every link shows 404 errors in the
+  console.
+- If the repository is renamed, the address changes with it. Nothing in the
+  code needs editing.
+- `/brand` and `/wireframes` are published too. Remove them before launch.
 
 ## Tech stack
 

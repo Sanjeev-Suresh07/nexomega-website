@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
+import { withBase } from "@/lib/paths";
 
 // Shared loading and fallback rules for every 3D scene on the site:
 // still image first, 3D only if the device supports it, paused when off-screen,
@@ -71,7 +72,7 @@ export default function SceneShell({ className = "", children, overlay }: SceneS
         }`}
       >
         <Image
-          src="/images/brand/nexomega-mark.svg"
+          src={withBase("/images/brand/nexomega-mark.svg")}
           alt=""
           width={160}
           height={121}

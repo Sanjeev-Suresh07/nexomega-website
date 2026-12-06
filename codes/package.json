@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:pages": "next build && node scripts/add-prefetch-aliases.mjs",
     "start": "next start",
     "lint": "eslint"
   },
