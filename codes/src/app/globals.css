@@ -52,6 +52,27 @@ body {
   color: var(--color-mint);
 }
 
+/*
+ * Sections fade and rise as they scroll into view. CSS only; browsers without
+ * scroll-driven animations, and visitors who reduce motion, see them as normal.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    main section:not(:first-of-type) {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 220px;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 2.5rem;
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--color-lime);
   outline-offset: 3px;

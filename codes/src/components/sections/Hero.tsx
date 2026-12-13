@@ -17,7 +17,7 @@ export default function Hero() {
             seamless ecosystem.
           </p>
           <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap sm:justify-center md:justify-start">
-            <Button href="/co-work">Book a co-work desk</Button>
+            <Button href="/co-work#request">Book a co-work desk</Button>
             <Button href="/co-live" variant="outline">
               Explore co-living
             </Button>

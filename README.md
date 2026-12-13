@@ -88,6 +88,13 @@ shows "To be confirmed".
 - `stayDetails` in `codes/src/data/colive.ts`
 - `deskDetails` in `codes/src/data/cowork.ts`
 
+## Other pages and forms
+
+- Pages: `codes/src/app/` (spaces, landlords, about, team, contact, legal)
+- All three forms use `codes/src/components/forms/PreviewForm.tsx`; their fields
+  are in `codes/src/data/forms.ts`. **Nothing is sent** until the backend exists.
+- The legal page is **draft wording** and needs the company's approval.
+
 ## Wireframes
 
 Open `/wireframes` to review the layout of every page. The content is defined in
@@ -106,6 +113,9 @@ npm run dev
 ```
 
 Open http://localhost:3000.
+
+The root `package.json` forwards `npm run dev`, `build`, `start` and `lint`
+to `codes/`, so these also work from the project folder.
 
 ## Scripts
 
@@ -154,4 +164,5 @@ Read this before updating packages. Run `npm audit` regularly.
   used by `eslint-config-next` do not support version 10 yet.
 - `typescript` stays on **5**. Newer major versions are not tested here.
 - `react` must stay below 19.4 (required by React Three Fiber 9.8.2).
-- `gsap` and `lenis` are installed for the animation phase and not used yet.
+- `gsap` and `lenis` are installed but not used. Scroll animation is plain CSS
+  (`globals.css`). Remove them if no richer animation is wanted.

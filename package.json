@@ -1,0 +1,12 @@
+{
+  "name": "nexomega",
+  "private": true,
+  "description": "Shortcuts so npm commands also work from the project folder. The website and its packages live in codes/.",
+  "scripts": {
+    "setup": "npm --prefix codes ci",
+    "dev": "npm --prefix codes run dev --",
+    "build": "npm --prefix codes run build --",
+    "start": "npm --prefix codes run start --",
+    "lint": "npm --prefix codes run lint --"
+  }
+}

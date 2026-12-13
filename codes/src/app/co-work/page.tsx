@@ -1,11 +1,12 @@
 import DeskExplorer from "@/components/cowork/DeskExplorer";
-import DeskRequestForm from "@/components/cowork/DeskRequestForm";
+import PreviewForm from "@/components/forms/PreviewForm";
 import DetailsList from "@/components/sections/DetailsList";
 import FeatureCards from "@/components/sections/FeatureCards";
 import PageHero from "@/components/sections/PageHero";
 import Steps from "@/components/sections/Steps";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { deskDetails, etiquette, reasons } from "@/data/cowork";
+import { deskFields } from "@/data/forms";
 
 export const metadata = {
   title: "Co-work",
@@ -46,7 +47,7 @@ export default function CoWorkPage() {
 
       <section id="request" className="mx-auto max-w-3xl scroll-mt-24 px-4 pb-section">
         <SectionHeading eyebrow="Get started" title="Request a desk" />
-        <DeskRequestForm />
+        <PreviewForm fields={deskFields} submitLabel="Send request" />
       </section>
     </>
   );
