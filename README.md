@@ -2,6 +2,41 @@
 
 Front end for Nexomega, a premium co-living, co-work and vacation-home brand in Dubai.
 
+## Live demo
+
+**https://sanjeev-suresh07.github.io/nexomega-website/**
+
+This is a **front-end prototype for the company's review**, not the launched
+website. Forms send nothing, photos and 3D views are concept illustrations,
+unknown details show "To be confirmed", and the legal page is draft wording.
+The Nexomega name, logo and images belong to the company.
+
+## What has been built
+
+| Page | What is on it |
+| ---- | ------------- |
+| Home | 3D room, services, shared spaces, compliance, landlord section |
+| Co-live | Heading photo, 3D floor plan with five rooms, amenities, stay steps |
+| Co-work | Heading photo, interactive 3D desk, etiquette, desk request form |
+| Spaces | The five shared spaces with house tips |
+| Landlords | Benefits, fit-out, property form |
+| About, Team | Company, operator and the people |
+| Contact | Call, email and map link, enquiry form |
+| Legal | Draft privacy notice and terms |
+
+Also included: the brand kit (logo, colours, fonts, icons), page wireframes, a
+phone menu, scroll animation, a "page not found" screen and automatic
+publishing to GitHub Pages.
+
+## Progress
+
+- [x] Brand kit and wireframes
+- [x] All front-end pages and 3D scenes
+- [x] Checks on desktop and phone-sized screens
+- [ ] Testing on a real phone
+- [ ] Company approval of wording, photos and legal text
+- [ ] Back end: send and store forms, content management
+
 ## Folder layout
 
 ```
@@ -19,11 +54,16 @@ NexOmega/
 │       │   ├── sections/  # Page sections (hero, services, banners)
 │       │   ├── brand/     # Logo and icons
 │       │   ├── 3d/        # React Three Fiber scenes
-│       │   ├── cowork/    # Desk explorer and request form
+│       │   ├── cowork/    # Desk explorer
+│       │   ├── colive/    # Floor plan explorer
+│       │   ├── explorer/  # Controls shared by both explorers
+│       │   ├── forms/     # The shared preview form
 │       │   └── wireframe/ # Layout review drawings
 │       ├── data/     # Sample content (replaced by backend later)
 │       └── lib/      # Shared helpers and brand constants
+├── .github/          # Workflow that publishes the live demo
 ├── .gitignore
+├── package.json      # Shortcuts so npm commands work here too
 └── README.md
 ```
 
